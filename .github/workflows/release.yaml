@@ -17,7 +17,7 @@ jobs:
     - name: install task
       uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
     - name: build release
-      run: task release
+      run: task build-release
     - name: create GitHub release
       uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
       with:
