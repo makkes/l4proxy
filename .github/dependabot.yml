@@ -1,26 +1,33 @@
 version: 2
 updates:
-  - package-ecosystem: "gomod"
-    directories:
-    - "/l4proxy"
-    - "/cmd/l4proxy"
-    - "/cmd/service-announcer"
-    - "/"
-    schedule:
-      interval: "weekly"
+- package-ecosystem: "gomod"
+  directories:
+  - "/l4proxy"
+  - "/cmd/l4proxy"
+  - "/cmd/service-announcer"
+  - "/"
+  schedule:
+    interval: "weekly"
+  ignore:
+  - dependency-name: "k8s.io/api"
+    update-types: ["version-update:semver-minor"]
+  - dependency-name: "k8s.io/apimachinery"
+    update-types: ["version-update:semver-minor"]
+  - dependency-name: "k8s.io/client-go"
+    update-types: ["version-update:semver-minor"]
   cooldown:
     default-days: 7
     groups:
       go-deps:
         patterns:
         - '*'
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-  cooldown:
-    default-days: 7
-    groups:
-      actions-deps:
-        patterns:
-        - '*'
+- package-ecosystem: "github-actions"
+  directory: "/"
+  schedule:
+    interval: "weekly"
+cooldown:
+  default-days: 7
+  groups:
+    actions-deps:
+      patterns:
+      - '*'
